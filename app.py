@@ -415,23 +415,6 @@ phase_df = pd.DataFrame(
 )
 st.dataframe(phase_df, use_container_width=True, hide_index=True)
 
-st.subheader("CR decision board")
-cr = pd.DataFrame(
-    [
-        ["Config location", "Separate Options Margin Trading at security-account level", "Agreed"],
-        ["Thresholds", "Notify 135% / Remind 120% / Liq 105% (AT: 26%/17%/5%)", "Agreed"],
-        ["MR scope", "Account-level total MM vs NLV", "Agreed"],
-        ["Phase 1 liquidation", "Cancel STO → full close by highest UR loss → above notify", "Agreed"],
-        ["Dealer displays", "MR after full close + min Q above notify per position", "In CR"],
-        ["Partial liquidation", "Later phase; what-if Q remains dealer-visible", "Deferred"],
-        ["NL double-count", "Liability in NLV and MM — intentional (safer)", "Confirmed"],
-        ["Assignment shortfall", "Phase 1 manual by Dealing", "Agreed"],
-        ["NLV display", "NLV = Cash + other NMV − option liability (shown in account status)", "Included"],
-    ],
-    columns=["Topic", "Decision", "Status"],
-)
-st.dataframe(cr, use_container_width=True, hide_index=True)
-
 with st.expander("Assumptions"):
     st.markdown(
         """
